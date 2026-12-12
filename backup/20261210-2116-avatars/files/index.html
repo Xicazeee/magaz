@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Какао Лом: крафтовый шоколад без сахара. Пробный набор из 5 вкусов со скидкой 20%.">
+<title>Какао Лом. Шоколад без сахара</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://thumb.wikimedia.org">
+<link rel="preload" as="image" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/TCHO_Dark_Duo_chocolate_bar.jpg/960px-TCHO_Dark_Duo_chocolate_bar.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F1E9;
+  --paper:#FCFAF6;
+  --surface:#FFFFFF;
+  --chocolate:#3B2419;
+  --brown:#6B4B37;
+  --muted:#786A60;
+  --line:#E7DED2;
+  --accent:#8A4B2A;
+  --accent-deep:#70391E;
+  --shadow:0 10px 30px rgba(59,36,25,.07);
+  --shadow-lift:0 18px 44px rgba(59,36,25,.14);
+  --radius:14px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --container:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--chocolate);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(100% - 40px,var(--container));margin-inline:auto}
+.section{padding:clamp(64px,8vw,112px) 0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--chocolate);color:#fff;padding:10px 16px;z-index:20}
+.skip:focus{left:12px;top:12px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.14;letter-spacing:-.035em;font-weight:700;margin-bottom:14px}
+.lead{color:var(--muted);font-size:16px;max-width:56ch;margin-bottom:0}
+.section-head{max-width:720px;margin-bottom:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:1px solid transparent;border-radius:var(--radius);background:var(--chocolate);color:#fff;font-weight:700;font-size:14px;letter-spacing:.01em;white-space:nowrap;transition:background .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn:hover{background:var(--accent-deep);transform:translateY(-2px);box-shadow:0 10px 22px rgba(59,36,25,.18)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn--light{background:var(--surface);color:var(--chocolate);border-color:var(--line)}
+.btn--light:hover{background:var(--cream);color:var(--chocolate)}
+.icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon--sm{width:16px;height:16px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:10;background:rgba(246,241,233,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:inline-flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.045em;white-space:nowrap}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--chocolate);display:grid;place-items:center;flex:none}
+.logo-mark span{width:13px;height:13px;border:2px solid #F1D9B6;border-radius:3px;transform:rotate(45deg)}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600;color:var(--brown)}
+.nav-links a{transition:color .3s var(--ease)}
+.nav-links a:hover{color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:40px;height:40px;display:grid;place-items:center;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--chocolate);transition:background .3s var(--ease),border-color .3s var(--ease)}
+.icon-btn:hover{background:var(--surface);border-color:var(--line)}
+.cart-count{position:absolute;top:2px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;line-height:1}
+.search-panel{overflow:hidden;max-height:0;transition:max-height .4s var(--ease);border-top:1px solid transparent}
+.search-panel.is-open{max-height:100px;border-top-color:var(--line)}
+.search-inner{display:flex;align-items:center;gap:12px;padding:14px 0}
+.search-inner input{flex:1;min-width:0;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--chocolate)}
+.search-inner input::placeholder{color:#8A7C70}
+.search-note{font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--paper),var(--cream));overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(30px,5vw,80px);min-height:min(660px,calc(100dvh - 72px));padding:56px 0 64px}
+.hero-copy{max-width:560px}
+.hero h1{font-size:clamp(38px,4.6vw,64px);line-height:1.07;letter-spacing:-.055em;font-weight:800;margin:0 0 22px}
+.hero-sub{font-size:clamp(15px,1.3vw,17px);color:var(--muted);max-width:46ch;margin-bottom:30px}
+.hero-price{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.price-now{font-size:32px;font-weight:800;letter-spacing:-.045em}
+.price-old{font-size:17px;color:var(--muted);text-decoration:line-through}
+.price-badge{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:#F3E4D6;border-radius:6px;padding:5px 9px}
+.hero-note{font-size:13px;color:var(--muted);margin:0 0 26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-visual{position:relative;min-width:0}
+.hero-image-frame{position:relative;border-radius:20px;overflow:hidden;background:#EDE6DC;box-shadow:0 26px 60px rgba(59,36,25,.14);aspect-ratio:1/.88}
+.hero-image-frame img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-plate{position:absolute;left:-28px;bottom:34px;width:min(220px,42%);padding:18px 20px;border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-lift)}
+.hero-plate strong{display:block;font-size:15px;letter-spacing:-.02em;margin-bottom:4px}
+.hero-plate span{display:block;font-size:12px;color:var(--muted);line-height:1.45}
+.stars{display:inline-flex;gap:3px;color:var(--accent);margin-bottom:8px}
+.stars svg{width:13px;height:13px;fill:currentColor;stroke:none}
+
+/* Product grid */
+.products{background:var(--paper)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.card[hidden]{display:none}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-lift);border-color:#DDD0C1}
+.card-media{position:relative;aspect-ratio:1;overflow:hidden;background:#F1EBE2}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+.card:hover .card-media img,.card:focus-within .card-media img{transform:scale(1.07)}
+.card-flag{position:absolute;top:12px;left:12px;background:var(--surface);color:var(--chocolate);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 10px;border-radius:6px}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.card-kicker{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+.card-title{font-size:16px;font-weight:700;letter-spacing:-.025em;line-height:1.3;margin:0 0 4px}
+.card-title a::after{content:"";position:absolute;inset:0;z-index:1}
+.card-desc{font-size:12px;color:var(--muted);margin:0 0 16px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.card-price{font-size:18px;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.card-price small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.add-btn{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--chocolate);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease),background .35s var(--ease)}
+.card:hover .add-btn,.card:focus-within .add-btn,.add-btn:focus-visible{opacity:1;transform:translateY(0)}
+.add-btn:hover{background:var(--accent-deep)}
+.add-btn:active{transform:scale(.97)}
+.add-btn.is-added{background:var(--accent)}
+.grid-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.grid-foot p{margin:0;font-size:13px;color:var(--muted)}
+.text-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;transition:gap .3s var(--ease)}
+.text-link:hover{gap:11px}
+
+/* Benefits */
+.benefits-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.benefit-visual{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:#EDE6DC}
+.benefit-visual img{width:100%;height:100%;object-fit:cover}
+.benefit-list{display:grid;gap:30px}
+.benefit{display:flex;gap:16px}
+.benefit-icon{width:42px;height:42px;flex:none;border-radius:11px;background:#F0E3D5;display:grid;place-items:center;color:var(--accent)}
+.benefit h3{font-size:16px;letter-spacing:-.025em;margin:0 0 5px}
+.benefit p{font-size:13px;color:var(--muted);margin:0;max-width:34ch}
+.benefit-col{padding-top:4px}
+.benefit-col h2{margin-bottom:18px}
+
+/* Reviews */
+.reviews{background:var(--paper)}
+.review-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.rating{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);white-space:nowrap}
+.rating strong{font-size:22px;color:var(--chocolate);letter-spacing:-.04em}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);display:flex;flex-direction:column;gap:16px}
+.review .stars{margin:0}
+.review blockquote{font-size:15px;line-height:1.6;letter-spacing:-.01em;margin:0;flex:1}
+.review-who{display:flex;align-items:center;gap:11px;padding-top:16px;border-top:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#E8D9C8;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.review-who strong{display:block;font-size:13px;line-height:1.3}
+.review-who span{display:block;font-size:11px;color:var(--muted)}
+
+/* Newsletter */
+.newsletter{background:var(--chocolate);color:#F8F3EB}
+.newsletter-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;padding:clamp(54px,7vw,84px) 0}
+.newsletter h2{color:#fff;margin-bottom:14px}
+.newsletter .lead{color:#CDBDB0}
+.newsletter .kicker{color:#D9A77F}
+.news-form{display:flex;gap:10px;flex-wrap:wrap}
+.news-form .field{flex:1 1 240px;min-width:0}
+.news-form label{display:block;font-size:12px;font-weight:600;color:#E3D6C9;margin-bottom:8px}
+.news-form input{width:100%;height:52px;padding:0 16px;border:1px solid #6C5140;border-radius:var(--radius);background:#4B3022;color:#fff}
+.news-form input::placeholder{color:#B6A294}
+.news-form input:focus{outline:2px solid #E2B282;outline-offset:2px}
+.news-form .btn{background:#F6F1E9;color:var(--chocolate);align-self:end;min-height:52px}
+.news-form .btn:hover{background:#fff;box-shadow:none;transform:translateY(-2px)}
+.form-msg{min-height:20px;font-size:12px;margin:12px 0 0;color:#E2B282}
+.form-msg.is-error{color:#F1B6A2}
+
+/* Footer */
+.site-footer{background:var(--paper);border-top:1px solid var(--line);padding:64px 0 26px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:48px}
+.footer-brand p{font-size:13px;color:var(--muted);max-width:30ch;margin:16px 0 0}
+.footer-col h3{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:13px;color:var(--brown)}
+.footer-col a:hover{color:var(--accent);text-decoration:underline}
+.socials{display:flex;gap:8px;margin-top:6px}
+.socials a{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.socials a:hover{background:var(--cream);border-color:#D8C9B9}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+/* Toast */
+.toast{position:fixed;right:20px;bottom:20px;z-index:30;max-width:340px;display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--chocolate);color:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lift);font-size:13px;font-weight:600;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.toast.is-visible{opacity:1;transform:translateY(0)}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--delay,0ms)}
+.reveal.is-visible{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .nav-links{display:none}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .benefits-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .benefit-visual{grid-column:1/-1;aspect-ratio:16/7}
+  .footer-grid{grid-template-columns:1.3fr 1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+}
+@media (max-width:768px){
+  .wrap{width:min(100% - 32px,var(--container))}
+  .nav{height:64px}
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding:44px 0 56px;min-height:0}
+  .hero-copy{max-width:none}
+  .hero h1{font-size:clamp(34px,8vw,48px)}
+  .hero-image-frame{aspect-ratio:1/.82}
+  .hero-plate{left:auto;right:12px;bottom:12px;width:min(200px,55%)}
+  .hero-visual{margin-bottom:20px}
+  .section-head{margin-bottom:32px}
+  .product-grid{gap:14px}
+  .card-body{padding:15px}
+  .add-btn{opacity:1;transform:none}
+  .review-head{align-items:flex-start;flex-direction:column;gap:16px}
+  .review-grid{grid-template-columns:1fr}
+  .newsletter-grid{grid-template-columns:1fr;gap:30px}
+  .grid-foot{align-items:flex-start;flex-direction:column;gap:12px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px;padding-bottom:34px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .logo{font-size:17px}
+  .search-note{display:none}
+  .hero-actions .btn{flex:1 1 100%}
+  .product-grid{grid-template-columns:1fr}
+  .card-media{aspect-ratio:16/11}
+  .benefits-grid{grid-template-columns:1fr}
+  .benefit-visual{grid-column:auto;aspect-ratio:4/3}
+  .benefit-col{padding-top:0}
+  .news-form .btn{width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-plate{width:190px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="logo" href="#top" aria-label="Какао Лом, на главную">
+        <span class="logo-mark" aria-hidden="true"><span></span></span>
+        Какао Лом
+      </a>
+      <div class="nav-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#benefits">О нас</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" type="button" aria-label="Поиск по каталогу" aria-expanded="false" aria-controls="searchPanel">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+        </button>
+        <button class="icon-btn" id="cartButton" type="button" aria-label="Корзина, 0 товаров">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1.3"></circle><circle cx="18" cy="20" r="1.3"></circle></svg>
+          <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </nav>
+    <div class="search-panel" id="searchPanel">
+      <div class="search-inner wrap">
+        <label class="visually-hidden" for="siteSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Найти вкус</label>
+        <input id="siteSearch" type="search" placeholder="Например, «миндаль» или «85%»" autocomplete="off">
+        <span class="search-note">Поиск по четырём вкусам каталога</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Пробный набор · скидка 20%</p>
+        <h1>Шоколад без сахара. Настоящий вкус какао</h1>
+        <p class="hero-sub">Пять крафтовых плиток в одном наборе. Какао, орехи и ягоды, ничего лишнего.</p>
+        <div class="hero-price">
+          <span class="price-now">1 590 ₽</span>
+          <span class="price-old">1 990 ₽</span>
+          <span class="price-badge">-20%</span>
+        </div>
+        <p class="hero-note">5 плиток по 50 г · доставка от 2 дней</p>
+        <div class="hero-actions">
+          <a class="btn" href="#catalog">Смотреть каталог
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </a>
+          <a class="btn btn--light" href="#newsletter">Получить -10%</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/TCHO_Dark_Duo_chocolate_bar.jpg/960px-TCHO_Dark_Duo_chocolate_bar.jpg" alt="Плитка тёмного шоколада с геометрическим тиснением" width="960" height="532" fetchpriority="high">
+        </div>
+        <div class="hero-plate">
+          <div class="stars" aria-label="Рейтинг 5 из 5">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg>
+          </div>
+          <strong>4,9 из 5</strong>
+          <span>По отзывам покупателей набора</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section products" id="catalog">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">В каталоге</p>
+        <h2>Четыре вкуса, которые стоит попробовать</h2>
+        <p class="lead">Маленькие партии, обжарка какао-бобов на месте и состав, который легко прочитать.</p>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="card reveal" data-name="Тёмный 85%" style="--delay:0ms">
+          <div class="card-media">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Green_and_Black%27s_dark_chocolate_bar_2.jpg/960px-Green_and_Black%27s_dark_chocolate_bar_2.jpg" alt="Тёмная шоколадная плитка с квадратными дольками" width="960" height="720" loading="lazy">
+            <span class="card-flag">Хит</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">Классика</span>
+            <h3 class="card-title"><a href="#catalog">Тёмный 85%</a></h3>
+            <p class="card-desc">Горький, плотный, с долгим послевкусием</p>
+            <div class="card-bottom">
+              <span class="card-price">390 ₽<small>50 г</small></span>
+              <button class="add-btn" type="button" aria-label="Добавить Тёмный 85% в корзину">В корзину</button>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal" data-name="Миндаль и соль" style="--delay:70ms">
+          <div class="card-media">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Chocolate_pistoles.jpg/960px-Chocolate_pistoles.jpg" alt="Капли тёмного, молочного и белого шоколада на столе" width="960" height="720" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">С орехами</span>
+            <h3 class="card-title"><a href="#catalog">Миндаль и соль</a></h3>
+            <p class="card-desc">Обжаренный миндаль и щепотка соли</p>
+            <div class="card-bottom">
+              <span class="card-price">420 ₽<small>50 г</small></span>
+              <button class="add-btn" type="button" aria-label="Добавить Миндаль и соль в корзину">В корзину</button>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal" data-name="Малина и какао" style="--delay:140ms">
+          <div class="card-media">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Dark_Chocolate_%26_Olive_Oil.jpg/960px-Dark_Chocolate_%26_Olive_Oil.jpg" alt="Десерт с тёмным шоколадом, ягодами и крошкой какао" width="960" height="960" loading="lazy">
+            <span class="card-flag">Новинка</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">С ягодами</span>
+            <h3 class="card-title"><a href="#catalog">Малина и какао</a></h3>
+            <p class="card-desc">Сушёная малина и какао-крошка</p>
+            <div class="card-bottom">
+              <span class="card-price">430 ₽<small>50 г</small></span>
+              <button class="add-btn" type="button" aria-label="Добавить Малина и какао в корзину">В корзину</button>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal" data-name="Кофе и кардамон" style="--delay:210ms">
+          <div class="card-media">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Ritter_Sport_dark_chocolate.jpg/960px-Ritter_Sport_dark_chocolate.jpg" alt="Квадратная плитка тёмного шоколада" width="960" height="720" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">Пряный</span>
+            <h3 class="card-title"><a href="#catalog">Кофе и кардамон</a></h3>
+            <p class="card-desc">Холодный кофе и тёплый кардамон</p>
+            <div class="card-bottom">
+              <span class="card-price">410 ₽<small>50 г</small></span>
+              <button class="add-btn" type="button" aria-label="Добавить Кофе и кардамон в корзину">В корзину</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="grid-foot reveal">
+        <p>Пятый вкус набора, «Фундук 72%», приходит сюрпризом к заказу.</p>
+        <a class="text-link" href="#newsletter">Подписаться на новые партии
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="benefits">
+    <div class="wrap benefits-grid">
+      <div class="benefit-visual reveal">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Dry-roasted_macadamia_nuts_covered_with_dark_chocolate%2C_made_in_Guam.jpg/960px-Dry-roasted_macadamia_nuts_covered_with_dark_chocolate%2C_made_in_Guam.jpg" alt="Орехи макадамии в тёмном шоколаде крупным планом" width="960" height="723" loading="lazy">
+      </div>
+      <div class="benefit-col reveal">
+        <h2>Состав, за который не приходится краснеть</h2>
+        <div class="benefit-list">
+          <div class="benefit">
+            <span class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-7 3-12 9-14 1 8-3 13-9 14z"></path><path d="M12 21C9 15 5 12 3 12c0 6 3 9 9 9z"></path></svg></span>
+            <div><h3>Только натуральные ингредиенты</h3><p>Какао тёртое, какао-масло и то, что видно на упаковке. Без сахара и подсластителей.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span>
+            <div><h3>Быстрая доставка</h3><p>Отправляем заказ на следующий день. По России 2-4 дня, по Москве от 1 дня.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7z"></path><path d="m4 7 8 4 8-4M12 11v10"></path></svg></span>
+            <div><h3>Эко-упаковка</h3><p>Крафтовый картон и бумажная лента, всё перерабатывается. Пластика нет.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="benefit-col reveal" style="--delay:100ms">
+        <h2 style="font-size:22px">Гарантия вкуса</h2>
+        <p class="lead">Если набор не зашёл, вернём деньги в течение 14 дней. Без объяснений и лишних вопросов.</p>
+        <div class="benefit" style="margin-top:28px">
+          <span class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+          <div><h3>Проверено производством</h3><p>Каждая партия проходит дегустацию перед отправкой.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <div class="review-head reveal">
+        <div>
+          <h2>Что говорят покупатели</h2>
+          <p class="lead">Отзывы о пробном наборе и отдельных плитках.</p>
+        </div>
+        <div class="rating"><strong>4,9</strong><span class="stars" aria-label="5 звёзд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg></span><span>на основе отзывов</span></div>
+      </div>
+      <div class="review-grid">
+        <article class="review reveal">
+          <div class="stars" aria-label="5 из 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg></div>
+          <blockquote>«Наконец-то шоколад без сахара, который не кажется заменителем. Малина с какао ушла первой».</blockquote>
+          <div class="review-who"><span class="avatar" aria-hidden="true"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" width="80" height="80" loading="lazy"></span><div><strong>Алина Лаврова</strong><span>Покупатель набора, Казань</span></div></div>
+        </article>
+        <article class="review reveal" style="--delay:80ms">
+          <div class="stars" aria-label="5 из 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg></div>
+          <blockquote>«Заказал в четверг, в субботу уже пробовал. Упаковка аккуратная, плитки доехали целыми».</blockquote>
+          <div class="review-who"><span class="avatar" aria-hidden="true"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" width="80" height="80" loading="lazy"></span><div><strong>Дмитрий Морозов</strong><span>Покупатель, Санкт-Петербург</span></div></div>
+        </article>
+        <article class="review reveal" style="--delay:160ms">
+          <div class="stars" aria-label="5 из 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 17.8 5.7 21.2 7 14.2 2 9.4l7-.9z"></path></svg></div>
+          <blockquote>«Беру «Тёмный 85%» к кофе уже третий раз. Вкус стабильный от партии к партии».</blockquote>
+          <div class="review-who"><span class="avatar" aria-hidden="true"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="" width="80" height="80" loading="lazy"></span><div><strong>Евгения Ким</strong><span>Постоянный покупатель, Москва</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter">
+    <div class="wrap newsletter-grid">
+      <div class="reveal">
+        <p class="kicker">Для первого заказа</p>
+        <h2>-10% и письмо о свежей партии</h2>
+        <p class="lead">Пришлём промокод на первый заказ и расскажем, какие вкусы выходят следующими. Без спама.</p>
+      </div>
+      <div class="reveal" style="--delay:90ms">
+        <form class="news-form" id="newsForm" novalidate>
+          <div class="field">
+            <label for="email">Ваш e-mail</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+          <button class="btn" type="submit">Получить скидку</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contacts">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"><span></span></span>Какао Лом</a>
+        <p>Небольшая мастерская шоколада без сахара. Обжариваем какао и собираем наборы сами.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Магазин</h3>
+        <ul><li><a href="#catalog">Каталог</a></li><li><a href="#benefits">О производстве</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#newsletter">Скидка -10%</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <ul><li><a href="mailto:hello@kakaolom.ru">hello@kakaolom.ru</a></li><li><a href="tel:+78005553535">8 800 555-35-35</a></li><li>Ежедневно, 10:00-19:00</li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>Мы в соцсетях</h3>
+        <div class="socials">
+          <a href="#contacts" aria-label="ВКонтакте"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7c1 5 4 9 9 9h2l2-3 2 3 3-.5c-1-3-2-5-4-6l1-2c2 1 3 3 4 5"></path><path d="M4 7h3c1 3 2 5 4 5h2"></path></svg></a>
+          <a href="#contacts" aria-label="Telegram"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-3 15-6-4-3 3-1-5-7-2z"></path><path d="m12 15 5-8-7 6"></path></svg></a>
+          <a href="#contacts" aria-label="Дзен"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 9h8l-8 6h8"></path></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Какао Лом. Все права защищены.</span><span>Оплата онлайн · Возврат в течение 14 дней</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function(el){ el.classList.add("is-visible"); });
+  } else {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function(el){ observer.observe(el); });
+  }
+
+  var cart = 0;
+  var countEl = document.getElementById("cartCount");
+  var cartButton = document.getElementById("cartButton");
+  var toast = document.getElementById("toast");
+  var toastTimer;
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("is-visible"); }, 2600);
+  }
+  function updateCart(){
+    countEl.textContent = String(cart);
+    cartButton.setAttribute("aria-label", "Корзина, " + cart + " товаров");
+  }
+  document.querySelectorAll(".add-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var name = btn.closest(".card").dataset.name || "Товар";
+      cart += 1;
+      updateCart();
+      btn.classList.add("is-added");
+      btn.textContent = "Добавлено";
+      showToast(name + " в корзине");
+      setTimeout(function(){
+        btn.classList.remove("is-added");
+        btn.textContent = "В корзину";
+      }, 1400);
+    });
+  });
+  cartButton.addEventListener("click", function(){
+    showToast(cart === 0 ? "Корзина пока пуста" : "В корзине " + cart + " товара(ов)");
+  });
+
+  var toggle = document.getElementById("searchToggle");
+  var panel = document.getElementById("searchPanel");
+  var input = document.getElementById("siteSearch");
+  toggle.addEventListener("click", function(){
+    var open = panel.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    if(open){ input.focus(); } else { input.value = ""; filterCards(""); }
+  });
+  function filterCards(q){
+    q = q.trim().toLowerCase();
+    document.querySelectorAll(".card").forEach(function(card){
+      var text = card.textContent.toLowerCase();
+      card.hidden = q.length > 0 && text.indexOf(q) === -1;
+    });
+  }
+  input.addEventListener("input", function(){ filterCards(input.value); });
+  input.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ toggle.click(); }
+  });
+
+  var form = document.getElementById("newsForm");
+  var msg = document.getElementById("formMsg");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = document.getElementById("email");
+    var value = email.value.trim();
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    msg.classList.toggle("is-error", !valid);
+    if(!valid){
+      msg.textContent = "Проверьте адрес: нужен формат name@example.com";
+      email.focus();
+      return;
+    }
+    msg.textContent = "Готово! Промокод FIRST10 отправлен на " + value;
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
